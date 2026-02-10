@@ -127,8 +127,10 @@
         return;
       }
 
+      // Diferença total em dias
       let diffDias = Math.floor((aval - nasc) / (1000 * 60 * 60 * 24));
 
+      // Converte dias em anos, meses e dias
       function converter(dias) {
         let anos = Math.floor(dias / 365);
         dias %= 365;
@@ -139,12 +141,10 @@
 
       const idade = converter(diffDias);
 
-      let textoIdade = "";
-      if (idade.anos < 2) {
-        textoIdade = `<strong>Idade:</strong> ${idade.meses + idade.anos * 12} meses`;
-      } else {
-        textoIdade = `<strong>Idade:</strong> ${idade.anos} anos, ${idade.meses} meses e ${idade.dias} dias`;
-      }
+      let textoIdade = `
+        <strong>Idade cronológica:</strong><br>
+        ${idade.anos} anos, ${idade.meses} meses e ${idade.dias} dias
+      `;
 
       let textoPrematuro =
         semanas < 37
@@ -159,14 +159,10 @@
         const idadeCorrigida = converter(idadeCorrigidaDias);
 
         textoCorrigido = `
-          <br><strong>Prematuridade inferior a 36 semanas</strong>
+          <br><strong>Correção da idade:</strong>
           <br>Dias faltantes para 40 semanas: ${diasFaltantes}
-          <br><strong>Idade corrigida:</strong>
-          ${
-            idadeCorrigida.anos < 2
-              ? idadeCorrigida.meses + idadeCorrigida.anos * 12 + " meses"
-              : idadeCorrigida.anos + " anos, " + idadeCorrigida.meses + " meses e " + idadeCorrigida.dias + " dias"
-          }
+          <br><strong>Idade corrigida:</strong><br>
+          ${idadeCorrigida.anos} anos, ${idadeCorrigida.meses} meses e ${idadeCorrigida.dias} dias
         `;
       }
 
